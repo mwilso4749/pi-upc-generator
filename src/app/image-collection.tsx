@@ -8,8 +8,9 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+// import { useRouter } from "expo-router";
 
-export default function Index() {
+export default function ImageCollection() {
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
   const [photoUri, setPhotoUri] = useState("");
@@ -34,7 +35,7 @@ export default function Index() {
   const takePicture = async () => {
     if (cameraRef.current) {
       const photo = await cameraRef.current.takePictureAsync({
-        quality: 0.8, // Optional: 0 to 1 (default is 1)
+        quality: 1, // Optional: 0 to 1 (default is 1)
       });
 
       if (photo?.uri) {
@@ -44,11 +45,19 @@ export default function Index() {
   };
 
   return (
+    //Verify image before sendoff
+    //Send uri to page
+    // router.push(pathname; params {uri: photoUri})
     <View style={styles.container}>
       {photoUri ? (
         <View>
           <Image
-            style={{ width: "80%", height: "80%" }}
+            style={{
+              width: "95%",
+              height: "95%",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
             source={{ uri: photoUri }}
           />
         </View>
