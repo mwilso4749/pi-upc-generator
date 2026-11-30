@@ -1,8 +1,18 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { useRef, useState } from "react";
+import {
+  Button,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function Index() {
   const [permission, requestPermission] = useCameraPermissions();
+  const cameraRef = useRef<CameraView>(null);
+  const [photoUri, setPhotoUri] = useState("");
 
   if (!permission) {
     // Camera permissions are still loading.
@@ -21,14 +31,37 @@ export default function Index() {
     );
   }
 
+  const takePicture = async () => {
+    if (cameraRef.current) {
+      const photo = await cameraRef.current.takePictureAsync({
+        quality: 0.8, // Optional: 0 to 1 (default is 1)
+      });
+
+      if (photo?.uri) {
+        setPhotoUri(photo.uri); // Saves temporary file path to state
+      }
+    }
+  };
+
   return (
     <View style={styles.container}>
-      <CameraView style={styles.camera} facing={"back"} />
-      <View style={styles.buttonContainer}>
-        {/* <TouchableOpacity style={styles.button} onPress={toggleCameraFacing}>
-          <Text style={styles.text}>Flip Camera</Text>
-        </TouchableOpacity> */}
-      </View>
+      {photoUri ? (
+        <View>
+          <Image
+            style={{ width: "80%", height: "80%" }}
+            source={{ uri: photoUri }}
+          />
+        </View>
+      ) : (
+        <>
+          <CameraView ref={cameraRef} style={styles.camera} facing={"back"} />
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={styles.button} onPress={takePicture}>
+              <Text style={styles.text}>Take picture</Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      )}
     </View>
   );
 }
