@@ -1,12 +1,22 @@
+import { Image } from "expo-image";
 import { useLocalSearchParams } from "expo-router";
-import { Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { getSavedUri } from "../photoStore";
 
 export default function BarcodeDisplay() {
-  const uri = useLocalSearchParams<{ uri: string }>();
+  const params = useLocalSearchParams<{ uri: string }>();
+  const decodedUri = decodeURIComponent(params.uri);
 
   return (
-    <View>
-      <Text> "placeholder" </Text>
+    <View style={{ flex: 1 }}>
+      <Image style={styles.image} source={{ uri: getSavedUri() }} />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  image: {
+    width: 200,
+    height: 200,
+  },
+});

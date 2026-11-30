@@ -7,7 +7,7 @@ export default function Index() {
     <View style={styles.container}>
       <Pressable
         style={styles.button}
-        onPress={() => router.push("/image-collection")}
+        onPress={() => router.push("./image-collection")}
       >
         <Text>Capture List</Text>
       </Pressable>

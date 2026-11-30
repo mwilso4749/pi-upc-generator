@@ -1,19 +1,15 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
+import { Image } from "expo-image";
+import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import {
-  Button,
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-// import { useRouter } from "expo-router";
+import { Button, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { setSavedUri } from "../photoStore";
 
 export default function ImageCollection() {
   const [permission, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
   const [photoUri, setPhotoUri] = useState("");
+  const router = useRouter();
 
   if (!permission) {
     // Camera permissions are still loading.
@@ -24,9 +20,7 @@ export default function ImageCollection() {
     // Camera permissions are not granted yet.
     return (
       <View style={styles.container}>
-        <Text style={styles.message}>
-          We need your permission to show the camera
-        </Text>
+        <Text style={styles.message}>We need your permission to show the camera</Text>
         <Button onPress={requestPermission} title="grant permission" />
       </View>
     );
@@ -36,11 +30,14 @@ export default function ImageCollection() {
     if (cameraRef.current) {
       const photo = await cameraRef.current.takePictureAsync({
         quality: 1, // Optional: 0 to 1 (default is 1)
+        // base64: true,
       });
 
       if (photo?.uri) {
         setPhotoUri(photo.uri); // Saves temporary file path to state
       }
+
+      setSavedUri(photo.uri);
     }
   };
 
@@ -50,17 +47,22 @@ export default function ImageCollection() {
     // router.push(pathname; params {uri: photoUri})
     <View style={styles.container}>
       {photoUri ? (
-        <View>
-          <Image
-            style={{
-              width: "95%",
-              height: "95%",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            source={{ uri: photoUri }}
-          />
-        </View>
+        <>
+          <View>
+            <Pressable
+              onPress={() =>
+                router.navigate({
+                  pathname: "./barcode-display",
+                  params: { uri: photoUri },
+                })
+              }
+            >
+              <Text>Verify image</Text>
+            </Pressable>
+            <Image style={styles.image} source={{ uri: photoUri }} />
+            <Text>{photoUri}</Text>
+          </View>
+        </>
       ) : (
         <>
           <CameraView ref={cameraRef} style={styles.camera} facing={"back"} />
@@ -103,5 +105,11 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "bold",
     color: "white",
+  },
+  image: {
+    width: "40%",
+    height: "40%",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
