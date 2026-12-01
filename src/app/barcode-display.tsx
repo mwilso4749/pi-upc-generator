@@ -4,20 +4,24 @@
  *
  */
 
-// import PhotoTranslator from "@/components/PhotoTranslator";
+import PhotoTranslator from "@/components/photoTranslator";
 import { useLocalSearchParams } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function BarcodeDisplay() {
   const params = useLocalSearchParams<{ uri: string }>();
   const decodedUri = decodeURIComponent(params.uri);
+  const [readData, setReadData] = useState("");
+
+  const handleChildData = (data: string) => {
+    setReadData(data);
+  };
 
   return (
     <View style={{ flex: 1 }}>
-      {/* <Pressable onPress={() => PhotoTranslator}>
-        <Text>Testing</Text>
-        <Image style={styles.image} source={{ uri: getSavedUri() }} />
-      </Pressable> */}
+      <PhotoTranslator imageUri={params.uri} setParentData={handleChildData} />
+      <Text>{readData}</Text>
     </View>
   );
 }

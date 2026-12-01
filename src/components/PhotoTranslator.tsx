@@ -43,7 +43,12 @@ const TESSERACT_HTML = `
 </html>
 `;
 
-export default function PhotoTranslator() {
+type PhotoTranslatorProps = {
+  imageUri: string;
+  setParentData: (data: string) => void;
+};
+
+export default function PhotoTranslator({ imageUri, setParentData }: PhotoTranslatorProps) {
   const webViewRef = useRef<WebView>(null);
   const [isWebViewReady, setIsWebViewReady] = useState(false);
   const [extractedText, setExtractedText] = useState("");
