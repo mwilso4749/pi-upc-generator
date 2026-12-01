@@ -1,21 +1,18 @@
-// import { createWorker } from "tesseract.js";
-// import { getSavedUri } from "./photoStore";
+/**
+ * WebView component
+ * prop image -> injected into browser
+ * worker runs recognize on image
+ * extracted text -> returned and updated to state?
+ *
+ *
+ *
+ */
 
-// export const extractText = () => {
-//   async () => {
-//     const worker = await createWorker("eng");
-//     const {
-//       data: { text },
-//     } = await worker.recognize(getSavedUri);
-
-//     console.log(text);
-//   };
-// };
 import * as FileSystem from "expo-file-system";
 import { useRef, useState } from "react";
 import { Button, Text, View } from "react-native";
 import { WebView, WebViewMessageEvent } from "react-native-webview";
-import { getSavedUri } from "./photoStore";
+import { getSavedUri } from "../photoStore";
 
 // 1. Embedded HTML/JS that runs inside the hidden browser engine
 const TESSERACT_HTML = `
@@ -23,7 +20,7 @@ const TESSERACT_HTML = `
 <html>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   </head>
   <body>
     <script>
@@ -46,7 +43,7 @@ const TESSERACT_HTML = `
 </html>
 `;
 
-export default function photoTranslator() {
+export default function PhotoTranslator() {
   const webViewRef = useRef<WebView>(null);
   const [isWebViewReady, setIsWebViewReady] = useState(false);
   const [extractedText, setExtractedText] = useState("");
@@ -92,9 +89,8 @@ export default function photoTranslator() {
       <Button title="Run OCR Test" onPress={test} />
       <Text style={{ marginTop: 20 }}>{extractedText}</Text>
 
-      {/* 4. Hidden WebView container */}
-      <View style={{ height: 0, width: 0, overflow: "hidden" }}>
-        <WebView
+      <View style={{ height: 100, width: 100, overflow: "hidden" }}>
+        <WebView<{}>
           ref={webViewRef}
           source={{ html: TESSERACT_HTML }}
           originWhitelist={["*"]}
