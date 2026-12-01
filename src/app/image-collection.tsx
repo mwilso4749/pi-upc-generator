@@ -29,7 +29,7 @@ export default function ImageCollection() {
   const takePicture = async () => {
     if (cameraRef.current) {
       const photo = await cameraRef.current.takePictureAsync({
-        quality: 1, // Optional: 0 to 1 (default is 1)
+        quality: 0.8, // Optional: 0 to 1 (default is 1)
         base64: true,
       });
 
