@@ -3,7 +3,7 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { Button, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { setSavedUri } from "../photoStore";
+import { setSavedBase64, setSavedUri } from "../photoStore";
 
 export default function ImageCollection() {
   const [permission, requestPermission] = useCameraPermissions();
@@ -30,11 +30,15 @@ export default function ImageCollection() {
     if (cameraRef.current) {
       const photo = await cameraRef.current.takePictureAsync({
         quality: 1, // Optional: 0 to 1 (default is 1)
-        // base64: true,
+        base64: true,
       });
 
       if (photo?.uri) {
         setPhotoUri(photo.uri); // Saves temporary file path to state
+      }
+
+      if (photo?.base64) {
+        setSavedBase64(photo.base64);
       }
 
       setSavedUri(photo.uri);

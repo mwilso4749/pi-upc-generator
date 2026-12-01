@@ -4,10 +4,10 @@
  *
  */
 
-import PhotoTranslator from "@/components/photoTranslator";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import PhotoTranslator from "../components/PhotoTranslator";
 
 export default function BarcodeDisplay() {
   const params = useLocalSearchParams<{ uri: string }>();

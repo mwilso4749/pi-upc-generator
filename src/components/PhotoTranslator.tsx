@@ -8,11 +8,11 @@
  *
  */
 
-import * as FileSystem from "expo-file-system";
+import { getSavedUri } from "@/photoStore";
+import { File } from "expo-file-system";
 import { useRef, useState } from "react";
 import { Button, Text, View } from "react-native";
 import { WebView, WebViewMessageEvent } from "react-native-webview";
-import { getSavedUri } from "../photoStore";
 
 // 1. Embedded HTML/JS that runs inside the hidden browser engine
 const TESSERACT_HTML = `
@@ -66,10 +66,8 @@ export default function PhotoTranslator({ imageUri, setParentData }: PhotoTransl
 
     try {
       // WebViews cannot directly read local file:// URIs, so convert to base64
-      const base64 = await FileSystem.readAsStringAsync(getSavedUri(), {
-        encoding: FileSystem.EncodingType.Base64,
-      });
-
+      const file = new File(getSavedUri());
+      const base64 = await file.base64();
       const dataUri = `data:image/jpeg;base64,${base64}`;
       webViewRef.current?.postMessage(dataUri);
     } catch (error) {
