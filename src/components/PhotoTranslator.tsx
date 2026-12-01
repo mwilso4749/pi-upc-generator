@@ -224,7 +224,7 @@ export default function PhotoTranslator({ imageUri, setParentData }: PhotoTransl
       <Button title="Run OCR Test" onPress={test} />
       <Text style={{ marginTop: 20 }}>{extractedText}</Text>
 
-      <View style={{ height: 100, width: 100, overflow: "visible" }}>
+      <View style={{ height: 100, width: 100, overflow: "hidden" }}>
         <WebView<{}>
           ref={webViewRef}
           source={{ html: TEMP_TESSERACT_HTML }}
